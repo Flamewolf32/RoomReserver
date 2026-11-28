@@ -1,7 +1,7 @@
 # Room Reserver
 
 CWEB2302 Web Development II: group project.
-Team: **Joel Grey, Mickaila Allen, Annalys Thomas, Annalisia**
+Team: **Joel Grey, Mickaila Allen, Annalys Thomas, Annalisia Williams**
 
 ## What the app does and who uses it
 
@@ -112,5 +112,5 @@ Run it again after any change to redeploy. The migrations must exist first (`Add
 | **Joel Grey** | Data: models, `AppDbContext`, migrations, seed data, unique indexes, lazy loading, raw SQL vs LINQ, database errors caught and logged. Rooms pages: list with search, filter and sort, details, add, edit, delete, and the `/buildings/{id}/rooms` route. |
 | **Mickaila Allen** | Bookings and Buildings pages, the booking form with its room dropdown, the custom `[NotInPast]` rule (server and browser), the `RoomSchedule` view component, the `_StatusBadge` partial, TempData messages, the layout and navigation, and My bookings. |
 | **Annalys Thomas** | Identity, roles, named policies and the fallback policy; seeding the test accounts; the JWT login and Rooms API with DTOs; the `.http` and Postman tests; the middleware, filter and services; the unit and integration tests. |
-| **Annalisia** | The Statistics page: LINQ GroupBy reports on bookings by status, busiest rooms, and rooms and seats per building (Staff only), with its view model and unit tests. |
+| **Annalisia Williams** | The Statistics page: LINQ GroupBy reports on bookings by status, busiest rooms, and rooms and seats per building (Staff only), with its view model and unit tests. |
 | **All** | Deployment to IIS, this README, and the video. |
