@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RoomReserver", "RoomReserver\RoomReserver.csproj", "{93402CAA-80CB-4689-8A2A-5108862EA87E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RoomReserver.Tests", "RoomReserver.Tests\RoomReserver.Tests.csproj", "{DD5ACE14-B461-4CF7-BFA0-B74F6173B26F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{93402CAA-80CB-4689-8A2A-5108862EA87E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93402CAA-80CB-4689-8A2A-5108862EA87E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93402CAA-80CB-4689-8A2A-5108862EA87E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{93402CAA-80CB-4689-8A2A-5108862EA87E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD5ACE14-B461-4CF7-BFA0-B74F6173B26F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD5ACE14-B461-4CF7-BFA0-B74F6173B26F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD5ACE14-B461-4CF7-BFA0-B74F6173B26F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD5ACE14-B461-4CF7-BFA0-B74F6173B26F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

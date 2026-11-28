@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="py-4">
+    <h1 class="display-5">Room Reserver</h1>
+    <p class="lead">Find a free study or meeting room on campus and book it in a minute.</p>
+
+    <a asp-controller="Rooms" asp-action="Index" class="btn btn-primary btn-lg">Browse rooms</a>
+    @if (User.IsInRole(Roles.Student))
+    {
+        <a asp-controller="Bookings" asp-action="Mine" class="btn btn-outline-primary btn-lg">My bookings</a>
+    }
+    @if (User.IsInRole(Roles.Staff))
+    {
+        <a asp-controller="Bookings" asp-action="Index" asp-route-status="Pending" class="btn btn-outline-primary btn-lg">Booking requests</a>
+    }
+    @if (!(User.Identity?.IsAuthenticated ?? false))
+    {
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-primary btn-lg">Create a student account</a>
+    }
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <h2 class="h5">1. Find a room</h2>
+        <p>Search by building, name or number of seats.</p>
+    </div>
+    <div class="col-md-4">
+        <h2 class="h5">2. Request a time</h2>
+        <p>Pick a date and time slot. Clashing bookings are refused.</p>
+    </div>
+    <div class="col-md-4">
+        <h2 class="h5">3. Get approved</h2>
+        <p>Staff approve or reject requests. Track them under My bookings.</p>
+    </div>
+</div>
