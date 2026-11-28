@@ -1,0 +1,30 @@
+@model Room
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Code" class="form-label"></label>
+    <input asp-for="Code" class="form-control" placeholder="BLK-01" />
+    <span asp-validation-for="Code" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Capacity" class="form-label"></label>
+    <input asp-for="Capacity" class="form-control" />
+    <span asp-validation-for="Capacity" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="BuildingId" class="form-label"></label>
+    <select asp-for="BuildingId" asp-items="ViewBag.BuildingList" class="form-select">
+        <option value="0">-- choose a building --</option>
+    </select>
+    <span asp-validation-for="BuildingId" class="text-danger"></span>
+</div>
+<div class="form-check mb-3">
+    <input asp-for="HasProjector" class="form-check-input" />
+    <label asp-for="HasProjector" class="form-check-label"></label>
+</div>

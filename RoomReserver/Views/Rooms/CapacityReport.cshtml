@@ -1,0 +1,33 @@
+@model RoomReserver.ViewModels.CapacityReportViewModel
+@{
+    ViewData["Title"] = "Capacity report";
+}
+
+<h1 class="h3">Rooms with at least @Model.MinCapacity seats</h1>
+<p class="text-muted">The same query written two ways. Both lists should match.</p>
+
+<form asp-action="CapacityReport" method="get" class="row g-2 mb-4">
+    <div class="col-auto">
+        <input type="number" name="minCapacity" min="1" value="@Model.MinCapacity" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Run</button>
+    </div>
+</form>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2 class="h5">Raw SQL (FromSql)</h2>
+        <pre class="bg-light p-2 small">_db.Rooms.FromSql($"SELECT * FROM Rooms
+    WHERE Capacity >= {minCapacity}")
+  .OrderByDescending(r => r.Capacity)</pre>
+        @await Html.PartialAsync("_RoomList", Model.RawSqlRooms)
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">LINQ</h2>
+        <pre class="bg-light p-2 small">_db.Rooms
+  .Where(r => r.Capacity >= minCapacity)
+  .OrderByDescending(r => r.Capacity)</pre>
+        @await Html.PartialAsync("_RoomList", Model.LinqRooms)
+    </div>
+</div>

@@ -1,0 +1,14 @@
+@model List<Room>
+<ul class="list-group">
+    @foreach (var room in Model)
+    {
+        <li class="list-group-item d-flex justify-content-between">
+            <span>@room.Code &ndash; @room.Name <small class="text-muted">(@room.Building?.Name)</small></span>
+            <span class="badge bg-secondary">@room.Capacity seats</span>
+        </li>
+    }
+</ul>
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No rooms.</p>
+}

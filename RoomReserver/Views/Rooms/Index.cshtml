@@ -1,0 +1,80 @@
+@model IEnumerable<Room>
+@{
+    ViewData["Title"] = "Rooms";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Rooms</h1>
+    @if (User.IsInRole(Roles.Staff))
+    {
+        <a asp-action="Create" class="btn btn-primary">Add a room</a>
+    }
+</div>
+
+<form asp-controller="Rooms" asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search by code or name" />
+    </div>
+    <div class="col-md-3">
+        <select name="buildingId" asp-items="ViewBag.Buildings" class="form-select">
+            <option value="">All buildings</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input name="minCapacity" type="number" min="1" value="@ViewData["MinCapacity"]" class="form-control" placeholder="Min. seats" />
+    </div>
+    <div class="col-md-2">
+        <select name="sort" asp-items="ViewBag.SortOptions" class="form-select"></select>
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-outline-primary w-100">Go</button>
+    </div>
+</form>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No rooms match your search.</p>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Building</th>
+                <th>Seats</th>
+                <th>Projector</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in Model)
+            {
+                <tr>
+                    <td><a asp-action="Details" asp-route-id="@room.Id">@room.Code</a></td>
+                    <td>@room.Name</td>
+                    <td>@room.Building?.Name</td>
+                    <td>@Html.DisplayFor(modelItem => room.Capacity)</td>
+                    <td>@(room.HasProjector ? "Yes" : "No")</td>
+                    <td class="text-end">
+                        @if (User.IsInRole(Roles.Student))
+                        {
+                            <a asp-controller="Bookings" asp-action="Create" asp-route-roomId="@room.Id" class="btn btn-sm btn-success">Book</a>
+                        }
+                        @if (User.IsInRole(Roles.Staff))
+                        {
+                            <a asp-action="Edit" asp-route-id="@room.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@room.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@if (!(User.Identity?.IsAuthenticated ?? false))
+{
+    <p class="text-muted"><a asp-area="Identity" asp-page="/Account/Login">Log in</a> as a student to book a room.</p>
+}

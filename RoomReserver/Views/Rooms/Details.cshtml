@@ -1,0 +1,33 @@
+@model Room
+@{
+    ViewData["Title"] = Model.Code;
+}
+
+<h1 class="h3">@Model.Code &ndash; @Model.Name</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Building)</dt>
+    <dd class="col-sm-9">@Model.Building?.Name (@Model.Building?.Location)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Capacity)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Capacity)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.HasProjector)</dt>
+    <dd class="col-sm-9">@(Model.HasProjector ? "Yes" : "No")</dd>
+</dl>
+
+<h2 class="h5 mt-4">Coming up in this room</h2>
+@await Component.InvokeAsync("RoomSchedule", new { roomId = Model.Id })
+
+<div class="mt-4">
+    @if (User.IsInRole(Roles.Student))
+    {
+        <a asp-controller="Bookings" asp-action="Create" asp-route-roomId="@Model.Id" class="btn btn-success">Book this room</a>
+    }
+    @if (User.IsInRole(Roles.Staff))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Edit</a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Delete</a>
+    }
+    <a asp-action="Index" class="btn btn-link">Back to rooms</a>
+</div>

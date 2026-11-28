@@ -1,0 +1,12 @@
+@model Room
+@{
+    ViewData["Title"] = "Delete " + Model.Code;
+}
+
+<h1 class="h3">Delete @Model.Code?</h1>
+<p>This removes <strong>@Model.Name</strong> in @Model.Building?.Name. A room that has bookings can't be deleted.</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Yes, delete it</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Cancel</a>
+</form>
