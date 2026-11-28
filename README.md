@@ -1,7 +1,7 @@
 # Room Reserver
 
 CWEB2302 Web Development II: group project.
-Team: **Joel Grey, Mickaila Allen, Annalys Thomas, Annalisia**
+Team: **Joel Grey, Mickaila Allen, Annalys Thomas, Annalisia Williams**
 
 ## What the app does and who uses it
 
