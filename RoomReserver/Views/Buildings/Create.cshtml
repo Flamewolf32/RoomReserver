@@ -1,0 +1,19 @@
+@model Building
+@{
+    ViewData["Title"] = "Add a building";
+}
+
+<h1 class="h3">Add a building</h1>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <partial name="_BuildingForm" model="Model" />
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a asp-action="Index" class="btn btn-link">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

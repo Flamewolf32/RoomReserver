@@ -1,0 +1,33 @@
+@model Booking
+@{
+    ViewData["Title"] = "Booking #" + Model.Id;
+}
+
+<h1 class="h3">Booking #@Model.Id <partial name="_StatusBadge" model="Model.Status" /></h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Room</dt>
+    <dd class="col-sm-9">
+        <a asp-controller="Rooms" asp-action="Details" asp-route-id="@Model.RoomId">@Model.Room?.Code - @Model.Room?.Name</a>
+        (@Model.Room?.Building?.Name)
+    </dd>
+    <dt class="col-sm-3">Booked by</dt>
+    <dd class="col-sm-9">@Model.User?.Email</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Date)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Date)</dd>
+    <dt class="col-sm-3">Time</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.StartTime) - @Html.DisplayFor(m => m.EndTime)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Purpose)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.Purpose)</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.CreatedAt)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(m => m.CreatedAt)</dd>
+</dl>
+
+@if (User.IsInRole(Roles.Staff))
+{
+    <a asp-action="Index" class="btn btn-link">Back to all bookings</a>
+}
+else
+{
+    <a asp-action="Mine" class="btn btn-link">Back to my bookings</a>
+}

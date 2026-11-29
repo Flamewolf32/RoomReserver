@@ -1,0 +1,35 @@
+@model IEnumerable<Building>
+@{
+    ViewData["Title"] = "Buildings";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Buildings</h1>
+    <a asp-action="Create" class="btn btn-primary">Add a building</a>
+</div>
+
+<table class="table align-middle">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Name)</th>
+            <th>@Html.DisplayNameFor(m => m.Location)</th>
+            <th>Rooms</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var building in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(m => building.Name)</td>
+                <td>@Html.DisplayFor(m => building.Location)</td>
+                <td>
+                    <a asp-controller="Rooms" asp-action="ByBuilding" asp-route-buildingId="@building.Id">@building.Rooms.Count rooms</a>
+                </td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@building.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

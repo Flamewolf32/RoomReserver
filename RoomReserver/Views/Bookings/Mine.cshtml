@@ -1,0 +1,50 @@
+@model List<Booking>
+@{
+    ViewData["Title"] = "My bookings";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My bookings</h1>
+    <a asp-action="Create" class="btn btn-success">Book a room</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">You haven't booked any rooms yet.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Room</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Purpose</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.Room?.Code <small class="text-muted">@booking.Room?.Building?.Name</small></td>
+                    <td>@Html.DisplayFor(m => booking.Date)</td>
+                    <td>@Html.DisplayFor(m => booking.StartTime) - @Html.DisplayFor(m => booking.EndTime)</td>
+                    <td>@booking.Purpose</td>
+                    <td><partial name="_StatusBadge" model="booking.Status" /></td>
+                    <td class="text-end">
+                        <a asp-action="Details" asp-route-id="@booking.Id" class="btn btn-sm btn-link">Details</a>
+                        @if (booking.Status == BookingStatus.Pending)
+                        {
+                            <form asp-action="Cancel" asp-route-id="@booking.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
