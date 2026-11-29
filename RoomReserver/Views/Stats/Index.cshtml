@@ -1,0 +1,95 @@
+@model StatsViewModel
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+<h1 class="h3 mb-3">Statistics</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6">@Model.TotalRooms</div>
+                <div class="text-muted">Rooms</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6">@Model.TotalBookings</div>
+                <div class="text-muted">Bookings in total</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <div class="display-6">@Model.UpcomingApproved</div>
+                <div class="text-muted">Approved bookings coming up</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <h2 class="h5">Bookings by status</h2>
+        <table class="table">
+            <tbody>
+                @foreach (var row in Model.ByStatus)
+                {
+                    <tr>
+                        <td><partial name="_StatusBadge" model="row.Status" /></td>
+                        <td class="text-end">@row.Count</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-4">
+        <h2 class="h5">Busiest rooms</h2>
+        @if (Model.BusiestRooms.Count == 0)
+        {
+            <p class="text-muted">No active bookings yet.</p>
+        }
+        else
+        {
+            <table class="table">
+                <tbody>
+                    @foreach (var room in Model.BusiestRooms)
+                    {
+                        <tr>
+                            <td>@room.Code <small class="text-muted">@room.Name</small></td>
+                            <td class="text-end">@room.Bookings</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <div class="col-md-4">
+        <h2 class="h5">Buildings</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Building</th>
+                    <th class="text-end">Rooms</th>
+                    <th class="text-end">Seats</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var building in Model.ByBuilding)
+                {
+                    <tr>
+                        <td>@building.Name</td>
+                        <td class="text-end">@building.Rooms</td>
+                        <td class="text-end">@building.Seats</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
