@@ -1,0 +1,114 @@
+# Room Reserver API tests. Open in Visual Studio and click "Send request" on each one, top to bottom.
+# Each request's title says the status code it should get.
+# Change @host if your app runs on another port (see Properties/launchSettings.json).
+
+@host = https://localhost:7212
+
+### 1. Log in as Staff (expect 200 + token)
+# @name staffLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@roomreserver.test",
+  "password": "Admin@12345"
+}
+
+### 2. Log in as Student (expect 200 + token)
+# @name studentLogin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@roomreserver.test",
+  "password": "Student@12345"
+}
+
+### 3. Log in with a wrong password (expect 401)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@roomreserver.test",
+  "password": "not-the-password"
+}
+
+### 4. Get all rooms, no token needed (expect 200)
+GET {{host}}/api/rooms
+
+### 5. Search rooms (expect 200)
+GET {{host}}/api/rooms?search=BLK
+
+### 6. Get room 1 (expect 200)
+GET {{host}}/api/rooms/1
+
+### 7. Get a room that doesn't exist (expect 404)
+GET {{host}}/api/rooms/9999
+
+### 8. Add a room with NO token (expect 401)
+POST {{host}}/api/rooms
+Content-Type: application/json
+
+{ "code": "TST-901", "name": "API Test Room", "capacity": 10, "hasProjector": true, "buildingId": 1 }
+
+### 9. Add a room as a Student - wrong role (expect 403)
+POST {{host}}/api/rooms
+Authorization: Bearer {{studentLogin.response.body.$.token}}
+Content-Type: application/json
+
+{ "code": "TST-901", "name": "API Test Room", "capacity": 10, "hasProjector": true, "buildingId": 1 }
+
+### 10. Add a room with bad data as Staff (expect 400)
+POST {{host}}/api/rooms
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+Content-Type: application/json
+
+{ "code": "bad code", "name": "X", "capacity": 0, "hasProjector": false, "buildingId": 1 }
+
+### 11. Add a room as Staff (expect 201 + Location header)
+# @name createRoom
+POST {{host}}/api/rooms
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+Content-Type: application/json
+
+{ "code": "TST-901", "name": "API Test Room", "capacity": 10, "hasProjector": true, "buildingId": 1 }
+
+### 12. Add the same room code again (expect 409)
+POST {{host}}/api/rooms
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+Content-Type: application/json
+
+{ "code": "TST-901", "name": "API Test Room again", "capacity": 10, "hasProjector": true, "buildingId": 1 }
+
+### 13. Update the new room as Staff (expect 204)
+PUT {{host}}/api/rooms/{{createRoom.response.body.$.id}}
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+Content-Type: application/json
+
+{ "code": "TST-901", "name": "API Test Room (renamed)", "capacity": 12, "hasProjector": false, "buildingId": 2 }
+
+### 14. Update a room that doesn't exist (expect 404)
+PUT {{host}}/api/rooms/9999
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+Content-Type: application/json
+
+{ "code": "TST-902", "name": "Nowhere", "capacity": 5, "hasProjector": false, "buildingId": 1 }
+
+### 15. Delete the new room as a Student - wrong role (expect 403)
+DELETE {{host}}/api/rooms/{{createRoom.response.body.$.id}}
+Authorization: Bearer {{studentLogin.response.body.$.token}}
+
+### 16. Delete a room that has bookings (expect 409)
+DELETE {{host}}/api/rooms/1
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+
+### 17. Delete the new room as Staff (expect 204)
+DELETE {{host}}/api/rooms/{{createRoom.response.body.$.id}}
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+
+### 18. Delete it again - it's gone (expect 404)
+DELETE {{host}}/api/rooms/{{createRoom.response.body.$.id}}
+Authorization: Bearer {{staffLogin.response.body.$.token}}
+
+### 19. Exception filter demo, Development only (expect 500 with a short JSON body)
+GET {{host}}/api/rooms/error-test
